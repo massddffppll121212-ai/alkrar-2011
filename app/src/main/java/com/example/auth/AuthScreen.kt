@@ -84,6 +84,22 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
 private const val AUTH_TAG = "Auth"
+private const val FALLBACK_WEB_CLIENT_ID =
+  "428541847073-l0lbc0em8pufhekm769um4qt5f6r92ed.apps.googleusercontent.com"
+
+private fun getWebClientId(context: Context): String {
+  val resId =
+    context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+  return if (resId != 0) {
+    try {
+      context.getString(resId)
+    } catch (_: Exception) {
+      FALLBACK_WEB_CLIENT_ID
+    }
+  } else {
+    FALLBACK_WEB_CLIENT_ID
+  }
+}
 
 fun attemptAutoSignIn(
   context: Context,
@@ -96,13 +112,11 @@ fun attemptAutoSignIn(
     onAuthSuccess()
     return
   }
-  val clientId =
-    try {
-      context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
-      onUnauthenticated()
-      return
-    }
+  val clientId = getWebClientId(context)
+  if (clientId.isBlank()) {
+    onUnauthenticated()
+    return
+  }
   val googleIdOption =
     GetGoogleIdOption.Builder()
       .setFilterByAuthorizedAccounts(true)
@@ -134,13 +148,11 @@ fun onGoogleSignInClicked(
   scope: CoroutineScope,
   onAuthCancelled: () -> Unit = {},
 ) {
-  val clientId =
-    try {
-      context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
-      onAuthError("إعدادات تسجيل الدخول عبر Google غير مكتملة.")
-      return
-    }
+  val clientId = getWebClientId(context)
+  if (clientId.isBlank()) {
+    onAuthError("إعدادات تسجيل الدخول عبر Google غير مكتملة.")
+    return
+  }
   val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
   val request = GetCredentialRequest.Builder().addCredentialOption(signInOption).build()
   scope.launch {
