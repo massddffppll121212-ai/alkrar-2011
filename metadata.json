@@ -1,0 +1,6 @@
+{
+  "name": "القرار الأخير",
+  "description": "لعبة استراتيجية سياسية تفاعلية: اختر دورك بين حكومة صنعاء، الحكومة الشرعية في عدن، أو الرئيس التوافقي، وقد البلاد عبر قرارات مصيرية نحو السلام أو الحسم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

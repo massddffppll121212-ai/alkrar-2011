@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">القرار الأخير</string>
+    <string name="republic_subtitle">الجمهورية اليمنية</string>
+    <string name="president_label">الرئيس</string>
+    <string name="toggle_map_button">فتح / إغلاق الخريطة</string>
+    <string name="ask_ai_placeholder">اسأل الذكاء الاصطناعي...</string>
+    <string name="confirm_ai_button">موافقة</string>
+    <string name="take_decision_button">اتخاذ قرار</string>
+    <string name="more_ministries_button">باقي الوزارات والخدمات ➡️</string>
+    <string name="page2_title">باقي الوزارات والخدمات</string>
+    <string name="back_to_home_cd">العودة للصفحة الرئيسية</string>
+    <string name="close_label">إغلاق</string>
+    <string name="long_press_hint">اضغط للفتح • اضغط مطولاً للمعلومات السريعة</string>
+    <string name="decision_dialog_title">اتخاذ قرار رئاسي</string>
+    <string name="decision_input_hint">اكتب قرارك الاستراتيجي هنا...</string>
+    <string name="decision_submit">تنفيذ القرار</string>
+    <string name="ai_advisor_title">المستشار الاستراتيجي</string>
+    <string name="cd_president_portrait">صورة الرئيس ببدلة عسكرية</string>
+    <string name="google_sign_in_button">تسجيل الدخول بحساب Google</string>
+    <string name="sign_out_cd">تسجيل الخروج</string>
+    <string name="next_month_button">الشهر التالي</string>
+    <string name="chronicle_button">سجل القرارات</string>
+    <string name="chronicle_title">سجل القرارات والأحداث</string>
+    <string name="crisis_banner_label">أزمة طارئة تتطلب قراراً</string>
+    <string name="resolve_crisis_button">معالجة الأزمة</string>
+    <string name="new_campaign_button">بدء حملة جديدة</string>
+    <string name="state_budget_button">الموازنة العامة</string>
+    <string name="state_budget_title">ميزانية الدولة ومخصصات الوزارات</string>
+</resources>

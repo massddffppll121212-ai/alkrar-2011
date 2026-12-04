@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Saved presidential governance campaign state for the game Al-Qarar Al-Akhir",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID owning this campaign"
+        },
+        "monthNumber": {
+          "type": "integer",
+          "description": "Current campaign month counter starting at 1 (January 2026)"
+        },
+        "monthLabel": {
+          "type": "string",
+          "description": "Localized Arabic month and year label"
+        },
+        "treasuryMillions": {
+          "type": "integer",
+          "description": "National treasury balance in millions"
+        },
+        "monthlyIncomeMillions": {
+          "type": "integer",
+          "description": "Monthly treasury income in millions"
+        },
+        "monthlyExpenseMillions": {
+          "type": "integer",
+          "description": "Monthly state operating expenses in millions"
+        },
+        "soldiersCount": {
+          "type": "integer",
+          "description": "Active military personnel count"
+        },
+        "tanksCount": {
+          "type": "integer",
+          "description": "Operational armored units count"
+        },
+        "militaryReadinessPercent": {
+          "type": "integer",
+          "description": "Military readiness percentage (0-100)"
+        },
+        "securityPercent": {
+          "type": "integer",
+          "description": "Internal security index percentage (0-100)"
+        },
+        "stabilityPercent": {
+          "type": "integer",
+          "description": "National political stability percentage (0-100)"
+        },
+        "satisfactionPercent": {
+          "type": "integer",
+          "description": "Public satisfaction percentage (0-100)"
+        },
+        "peacePercent": {
+          "type": "integer",
+          "description": "National peace index percentage (0-100)"
+        },
+        "electricityPercent": {
+          "type": "integer",
+          "description": "Power grid coverage percentage (0-100)"
+        },
+        "waterPercent": {
+          "type": "integer",
+          "description": "Water infrastructure coverage percentage (0-100)"
+        },
+        "healthPercent": {
+          "type": "integer",
+          "description": "Healthcare readiness percentage (0-100)"
+        },
+        "educationPercent": {
+          "type": "integer",
+          "description": "Education sector readiness percentage (0-100)"
+        },
+        "servicesPercent": {
+          "type": "integer",
+          "description": "Municipal services efficiency percentage (0-100)"
+        },
+        "economyGrowthPercent": {
+          "type": "integer",
+          "description": "Economic growth index percentage (0-100)"
+        },
+        "oilProductionBarrelsK": {
+          "type": "integer",
+          "description": "Daily oil production in thousands of barrels"
+        },
+        "spentMillions": {
+          "type": "number",
+          "description": "Cumulative spent funds metric"
+        },
+        "earnedMillions": {
+          "type": "number",
+          "description": "Cumulative earned funds metric"
+        },
+        "lostMillions": {
+          "type": "number",
+          "description": "Cumulative lost funds metric"
+        },
+        "successRatePercent": {
+          "type": "integer",
+          "description": "Overall governance success rate percentage (0-100)"
+        },
+        "activeProjectName": {
+          "type": "string",
+          "description": "Current flagship national project title"
+        },
+        "activeProjectStopped": {
+          "type": "boolean",
+          "description": "Whether the flagship national project has been halted"
+        },
+        "activeExplorationPlan": {
+          "type": "string",
+          "description": "Active oil exploration plan label"
+        },
+        "campaignStatus": {
+          "type": "string",
+          "enum": ["ACTIVE", "ENDED"],
+          "description": "Campaign lifecycle status"
+        },
+        "endingCode": {
+          "type": "string",
+          "enum": [
+            "PEACE_VICTORY",
+            "MILITARY_TRIUMPH",
+            "ECONOMIC_COLLAPSE",
+            "UNREST_COLLAPSE",
+            "TERM_COMPLETED"
+          ],
+          "description": "Optional campaign ending identifier when campaignStatus is ENDED"
+        },
+        "pendingCrisisId": {
+          "type": "string",
+          "description": "Optional identifier of an unresolved sudden crisis event"
+        },
+        "controlledCityIds": {
+          "type": "string",
+          "description": "Bounded list of map city IDs under state sovereignty (max 10)"
+        },
+        "contestedCityIds": {
+          "type": "string",
+          "description": "Bounded list of contested frontline city IDs (max 10)"
+        },
+        "opponentCityIds": {
+          "type": "string",
+          "description": "Bounded list of opponent-held city IDs (max 10)"
+        },
+        "builtProjectKeys": {
+          "type": "string",
+          "description": "Bounded list of completed city project keys formatted cityId:projectId (max 35)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "monthNumber",
+        "monthLabel",
+        "treasuryMillions",
+        "monthlyIncomeMillions",
+        "monthlyExpenseMillions",
+        "soldiersCount",
+        "tanksCount",
+        "militaryReadinessPercent",
+        "securityPercent",
+        "stabilityPercent",
+        "satisfactionPercent",
+        "peacePercent",
+        "electricityPercent",
+        "waterPercent",
+        "healthPercent",
+        "educationPercent",
+        "servicesPercent",
+        "economyGrowthPercent",
+        "oilProductionBarrelsK",
+        "spentMillions",
+        "earnedMillions",
+        "lostMillions",
+        "successRatePercent",
+        "activeProjectName",
+        "activeProjectStopped",
+        "activeExplorationPlan",
+        "campaignStatus",
+        "controlledCityIds",
+        "contestedCityIds",
+        "opponentCityIds",
+        "builtProjectKeys",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChronicleEntry": {
+      "title": "ChronicleEntry",
+      "description": "Chronological record of presidential decisions, crises, military operations, negotiations, and projects",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID"
+        },
+        "campaignId": {
+          "type": "string",
+          "description": "Parent campaign document ID"
+        },
+        "monthNumber": {
+          "type": "integer",
+          "description": "Campaign month number when the event occurred"
+        },
+        "monthLabel": {
+          "type": "string",
+          "description": "Localized Arabic month label when the event occurred"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["DECISION", "CRISIS", "MILITARY", "NEGOTIATION", "PROJECT", "MONTH", "SYSTEM"],
+          "description": "Chronicle entry category"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short Arabic headline of the recorded event"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Detailed Arabic outcome summary"
+        },
+        "impactSummary": {
+          "type": "string",
+          "description": "Concise indicator impact summary"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "campaignId",
+        "monthNumber",
+        "monthLabel",
+        "category",
+        "title",
+        "summary",
+        "impactSummary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/campaigns/{campaignId}": {
+      "schema": {
+        "$ref": "#/entities/Campaign"
+      },
+      "description": "User-scoped presidential campaign state documents"
+    },
+    "/users/{userId}/campaigns/{campaignId}/chronicle/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/ChronicleEntry"
+      },
+      "description": "Append-only chronicle of decisions and events within a user campaign"
+    }
+  }
+}
