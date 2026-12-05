@@ -26,7 +26,7 @@ jobs:
       - name: Grant Execute Permission to Gradlew
         run: chmod +x gradlew
 
-      - name: Setup Keystore and Firebase Configuration
+      - name: Setup Keystore and Configuration
         run: |
           # 1. Restore debug.keystore from base64 if present, or generate a valid debug keystore
           if [ -f debug.keystore.base64 ] && [ ! -f debug.keystore ]; then
@@ -39,56 +39,56 @@ jobs:
 
           # 2. Ensure app/google-services.json exists
           if [ ! -f app/google-services.json ]; then
-            echo "Generating app/google-services.json..."
+            echo "Generating app/google-services.json fallback..."
             cat << 'EOF' > app/google-services.json
-          {
-            "project_info": {
-              "project_number": "428541847073",
-              "project_id": "gen-lang-client-0591898819",
-              "storage_bucket": "gen-lang-client-0591898819.firebasestorage.app"
-            },
-            "client": [
-              {
-                "client_info": {
-                  "mobilesdk_app_id": "1:428541847073:android:0ca041392d378d14276560",
-                  "android_client_info": {
-                    "package_name": "com.aistudio.finaldecision.qrxkmp"
-                  }
-                },
-                "oauth_client": [
-                  {
-                    "client_id": "428541847073-mucr49mvmdhiq0rjbhsak43j8efkjcpf.apps.googleusercontent.com",
-                    "client_type": 1,
-                    "android_info": {
-                      "package_name": "com.aistudio.finaldecision.qrxkmp",
-                      "certificate_hash": "8df54370598d8af88c20c0a380a0b0669d0d8ef0"
-                    }
-                  },
-                  {
-                    "client_id": "428541847073-l0lbc0em8pufhekm769um4qt5f6r92ed.apps.googleusercontent.com",
-                    "client_type": 3
-                  }
-                ],
-                "api_key": [
-                  {
-                    "current_key": "AIzaSyAzuHG7QEyLPz23jg4UlOaeMe79UdddEqs"
-                  }
-                ],
-                "services": {
-                  "appinvite_service": {
-                    "other_platform_oauth_client": [
-                      {
-                        "client_id": "428541847073-l0lbc0em8pufhekm769um4qt5f6r92ed.apps.googleusercontent.com",
-                        "client_type": 3
-                      }
-                    ]
-                  }
-                }
-              }
-            ],
-            "configuration_version": "1"
+{
+  "project_info": {
+    "project_number": "428541847073",
+    "project_id": "gen-lang-client-0591898819",
+    "storage_bucket": "gen-lang-client-0591898819.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:428541847073:android:0ca041392d378d14276560",
+        "android_client_info": {
+          "package_name": "com.aistudio.finaldecision.qrxkmp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "428541847073-mucr49mvmdhiq0rjbhsak43j8efkjcpf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.finaldecision.qrxkmp",
+            "certificate_hash": "8df54370598d8af88c20c0a380a0b0669d0d8ef0"
           }
-          EOF
+        },
+        {
+          "client_id": "428541847073-l0lbc0em8pufhekm769um4qt5f6r92ed.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzuHG7QEyLPz23jg4UlOaeMe79UdddEqs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "428541847073-l0lbc0em8pufhekm769um4qt5f6r92ed.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+EOF
           fi
 
       - name: Build Debug APK

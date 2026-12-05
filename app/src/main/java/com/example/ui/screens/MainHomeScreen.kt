@@ -41,6 +41,8 @@ import androidx.compose.material.icons.rounded.Eco
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.HistoryEdu
 import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -111,7 +113,8 @@ fun MainHomeScreen(
   onOpenChronicle: () -> Unit,
   onOpenBudgets: () -> Unit = {},
   onDismissBanner: () -> Unit,
-  onSignOut: () -> Unit,
+  onResetCampaign: () -> Unit = {},
+  onSignOut: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val buttonRows = GameDataRepository.mainPageButtons.chunked(3)
@@ -173,8 +176,8 @@ fun MainHomeScreen(
                 )
               } else {
                 Icon(
-                  imageVector = Icons.Rounded.CloudDone,
-                  contentDescription = "محفوظ تلقائياً",
+                  imageVector = Icons.Rounded.Save,
+                  contentDescription = "محفوظ في ذاكرة الهاتف تلقائياً",
                   tint = PositiveGreen,
                   modifier = Modifier.size(15.dp),
                 )
@@ -273,14 +276,14 @@ fun MainHomeScreen(
               }
 
               IconButton(
-                onClick = onSignOut,
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("sign_out_button"),
+                onClick = onResetCampaign,
+                modifier = Modifier.minimumInteractiveComponentSize().testTag("reset_campaign_button"),
               ) {
                 Icon(
-                  imageVector = Icons.AutoMirrored.Rounded.Logout,
-                  contentDescription = stringResource(R.string.sign_out_cd),
+                  imageVector = Icons.Rounded.RestartAlt,
+                  contentDescription = "بدء حملة جديدة",
                   tint = TextSecondary,
-                  modifier = Modifier.size(19.dp),
+                  modifier = Modifier.size(20.dp),
                 )
               }
             }

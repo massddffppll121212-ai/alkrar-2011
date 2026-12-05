@@ -99,7 +99,7 @@ class GameViewModel(
           _uiState.update {
             it.copy(
               isCloudLoading = false,
-              cloudErrorMessage = rootError.localizedMessage ?: "تعذر تحميل بيانات الحملة السحابية.",
+              cloudErrorMessage = rootError.localizedMessage ?: "تعذر تحميل بيانات الحملة من ذاكرة الهاتف.",
             )
           }
         }
@@ -136,7 +136,7 @@ class GameViewModel(
             _uiState.update {
               it.copy(
                 cloudErrorMessage =
-                  rootError.localizedMessage ?: "تعذر مزامنة سجل القرارات السحابي."
+                  rootError.localizedMessage ?: "تعذر مزامنة سجل القرارات في ذاكرة الهاتف."
               )
             }
           }
@@ -1128,7 +1128,7 @@ class GameViewModel(
         _uiState.update {
           it.copy(
             cloudErrorMessage =
-              updateRes.exceptionOrNull()?.localizedMessage ?: "تعذر حفظ التقدم في السحابة."
+              updateRes.exceptionOrNull()?.localizedMessage ?: "تعذر حفظ التقدم في ذاكرة الهاتف."
           )
         }
       }
